@@ -1,0 +1,71 @@
+<section class="news-form">
+  <header class="news-form__header">
+    <h1>{{ isEditMode ? 'お知らせを編集' : 'お知らせを新規追加' }}</h1>
+    <a routerLink="/admin/news">一覧に戻る</a>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p>読み込み中...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="field">
+        <span>タイトル</span>
+        <input type="text" formControlName="title" (input)="onTitleInput()" />
+        @if (form.controls.title.invalid && form.controls.title.touched) {
+          <span class="field__error">タイトルは必須です。</span>
+        }
+      </label>
+
+      <label class="field">
+        <span>スラッグ (URL用。半角英数字とハイフンのみ)</span>
+        <input type="text" formControlName="slug" (input)="onSlugInput()" />
+        @if (form.controls.slug.invalid && form.controls.slug.touched) {
+          <span class="field__error">半角小文字英数字とハイフンで入力してください(例: my-news-title)。</span>
+        }
+      </label>
+
+      <label class="field">
+        <span>本文</span>
+        <textarea formControlName="body" rows="8"></textarea>
+        @if (form.controls.body.invalid && form.controls.body.touched) {
+          <span class="field__error">本文は必須です。</span>
+        }
+      </label>
+
+      <label class="field">
+        <span>サムネイルURL(任意)</span>
+        <input type="text" formControlName="thumbnailUrl" placeholder="https://..." />
+      </label>
+
+      <label class="field">
+        <span>公開日時</span>
+        <input type="datetime-local" formControlName="publishedAt" />
+      </label>
+
+      <label class="field field--inline">
+        <input type="checkbox" formControlName="isPublished" />
+        <span>公開する</span>
+      </label>
+
+      <label class="field field--inline">
+        <input type="checkbox" formControlName="isPinned" />
+        <span>TOPに固定表示する</span>
+      </label>
+
+      <label class="field">
+        <span>並び順(数字が小さいほど優先)</span>
+        <input type="number" formControlName="sortOrder" />
+      </label>
+
+      <div class="news-form__actions">
+        <button type="submit" class="button button--primary" [disabled]="saving()">
+          {{ saving() ? '保存中...' : '保存する' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

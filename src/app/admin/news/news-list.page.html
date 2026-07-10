@@ -1,0 +1,69 @@
+<section class="news-admin">
+  <header class="news-admin__header">
+    <h1>お知らせ管理</h1>
+    <a class="button button--primary" routerLink="new">+ 新規追加</a>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p>読み込み中...</p>
+  } @else if (newsList().length === 0) {
+    <p>お知らせはまだありません。</p>
+  } @else {
+    <table class="news-table">
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>公開日時</th>
+          <th>公開</th>
+          <th>TOP固定</th>
+          <th>並び順</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of newsList(); track item.id) {
+          <tr>
+            <td>
+              <a [routerLink]="[item.id, 'edit']">{{ item.title }}</a>
+              <div class="news-table__slug">/news/{{ item.slug }}</div>
+            </td>
+            <td>{{ item.publishedAt ? (item.publishedAt | date: 'yyyy-MM-dd HH:mm') : '未設定' }}</td>
+            <td>
+              <button
+                type="button"
+                class="toggle"
+                [class.toggle--on]="item.isPublished"
+                [disabled]="pendingId() === item.id"
+                (click)="togglePublished(item)"
+              >
+                {{ item.isPublished ? '公開中' : '非公開' }}
+              </button>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="toggle"
+                [class.toggle--on]="item.isPinned"
+                [disabled]="pendingId() === item.id"
+                (click)="togglePinned(item)"
+              >
+                {{ item.isPinned ? '固定中' : '固定なし' }}
+              </button>
+            </td>
+            <td>{{ item.sortOrder }}</td>
+            <td class="news-table__actions">
+              <a [routerLink]="[item.id, 'edit']">編集</a>
+              <button type="button" class="link-danger" [disabled]="pendingId() === item.id" (click)="remove(item)">
+                削除
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

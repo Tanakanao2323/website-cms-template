@@ -42,3 +42,12 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment variables (Supabase URL / Publishable Key etc. — never commit real values)
+.env
+.env.*
+!.env.example
+
+# Generated from .env by scripts/generate-env.mjs — do not commit real credentials
+/src/environments/environment.ts
+/src/environments/environment.development.ts

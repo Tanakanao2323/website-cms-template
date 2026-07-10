@@ -1,0 +1,35 @@
+.news-detail {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: inherit;
+}
+
+.error,
+.not-found {
+  color: #b00020;
+}
+
+article time {
+  display: block;
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.news-detail__thumbnail {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.news-detail__body {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}

@@ -1,0 +1,30 @@
+<section class="home">
+  <h1>Website CMS Template</h1>
+
+  <section class="home__news">
+    <div class="home__news-header">
+      <h2>お知らせ</h2>
+      <a routerLink="/news">一覧を見る →</a>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    } @else if (loading()) {
+      <p>読み込み中...</p>
+    } @else if (topNews().length === 0) {
+      <p>お知らせはまだありません。</p>
+    } @else {
+      <ul class="home__news-items">
+        @for (item of topNews(); track item.id) {
+          <li>
+            @if (item.isPinned) {
+              <span class="badge">固定</span>
+            }
+            <a [routerLink]="['/news', item.slug]">{{ item.title }}</a>
+            <time>{{ item.publishedAt | date: 'yyyy-MM-dd' }}</time>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</section>

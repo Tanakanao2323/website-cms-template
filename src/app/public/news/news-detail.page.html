@@ -1,0 +1,20 @@
+<section class="news-detail">
+  <a class="back-link" routerLink="/news">← お知らせ一覧に戻る</a>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else if (loading()) {
+    <p>読み込み中...</p>
+  } @else if (notFound()) {
+    <p class="not-found">お知らせが見つかりませんでした。</p>
+  } @else if (news(); as item) {
+    <article>
+      <h1>{{ item.title }}</h1>
+      <time>{{ item.publishedAt | date: 'yyyy-MM-dd' }}</time>
+      @if (item.thumbnailUrl) {
+        <img [src]="item.thumbnailUrl" [alt]="item.title" class="news-detail__thumbnail" />
+      }
+      <div class="news-detail__body">{{ item.body }}</div>
+    </article>
+  }
+</section>

@@ -1,0 +1,25 @@
+<section class="news-list">
+  <h1>お知らせ一覧</h1>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p>読み込み中...</p>
+  } @else if (newsList().length === 0) {
+    <p>お知らせはまだありません。</p>
+  } @else {
+    <ul class="news-list__items">
+      @for (item of newsList(); track item.id) {
+        <li class="news-list__item">
+          @if (item.isPinned) {
+            <span class="badge">固定</span>
+          }
+          <a [routerLink]="[item.slug]">{{ item.title }}</a>
+          <time>{{ item.publishedAt | date: 'yyyy-MM-dd' }}</time>
+        </li>
+      }
+    </ul>
+  }
+</section>
